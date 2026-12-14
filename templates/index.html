@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>ATS Resume Matcher &amp; Skill-Gap Warehouse</h1>
+    <p class="subtitle">Score your resume against target roles and track your most-requested missing skills using SQL analytics.</p>
+  </div>
+  {% if stats.total_runs == 0 %}
+  <form method="post" action="{{ url_for('seed_route') }}">
+    <button type="submit" class="btn btn-secondary">Load Demo Dataset</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Saved Match Runs</span>
+    <strong class="kpi-value">{{ stats.total_runs }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Avg ATS Score</span>
+    <strong class="kpi-value">{{ stats.avg_score }}%</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Best Role Fit</span>
+    <strong class="kpi-value">{{ stats.best_score }}%</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Tracked Skills</span>
+    <strong class="kpi-value">{{ stats.tracked_skills }}</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Run a New ATS Match</h2>
+  <form method="post" action="{{ url_for('run_match') }}" class="match-form">
+    <div class="form-row">
+      <label>Job Title <input type="text" name="job_title" required placeholder="e.g., Junior Data Engineer" /></label>
+      <label>Company <input type="text" name="company" placeholder="e.g., Cascade Analytics" /></label>
+      <label>Location <input type="text" name="location" value="Remote" /></label>
+      <label>Resume Version <input type="text" name="version_tag" value="v1" /></label>
+    </div>
+    <div class="form-grid-2">
+      <label>
+        Resume Text
+        <textarea name="resume_text" rows="9" required placeholder="Paste your resume text here..."></textarea>
+      </label>
+      <label>
+        Job Description
+        <textarea name="job_description" rows="9" required placeholder="Paste the job description here..."></textarea>
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Analyze &amp; Save to SQL Warehouse</button>
+  </form>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Top Missing Skills (SQL Warehouse)</h2>
+    {% if top_gaps %}
+    <div class="bar-list">
+      {% for row in top_gaps %}
+      <div class="bar-item">
+        <div class="bar-head">
+          <span><strong>{{ row.skill }}</strong> <small class="muted">{{ row.category }}</small></span>
+          <span>{{ row.missing_in_jobs }} jobs ({{ row.pct_of_jobs }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: {{ row.pct_of_jobs }}%;"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No skill gaps recorded yet. Run a match or load the demo dataset.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Skill Coverage by Category</h2>
+    {% if categories %}
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Unique Skills</th><th>Mentions</th><th>Covered</th></tr>
+      </thead>
+      <tbody>
+        {% for c in categories %}
+        <tr>
+          <td>{{ c.category }}</td>
+          <td>{{ c.unique_skills_requested }}</td>
+          <td>{{ c.total_mentions }}</td>
+          <td>{{ c.covered_mentions }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">Run a match to populate skill demand metrics.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Match History (Ranked via SQL <code>DENSE_RANK()</code>)</h2>
+  {% if history %}
+  <table>
+    <thead>
+      <tr>
+        <th>Fit Rank</th>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Resume</th>
+        <th>Overall</th>
+        <th>Skills</th>
+        <th>Missing</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in history %}
+      <tr>
+        <td>#{{ r.fit_rank }}</td>
+        <td><strong>{{ r.job_title }}</strong></td>
+        <td>{{ r.company }}</td>
+        <td>{{ r.resume_label }} ({{ r.version_tag }})</td>
+        <td><span class="score-pill {% if r.overall_score >= 75 %}good{% elif r.overall_score >= 55 %}warn{% else %}low{% endif %}">{{ r.overall_score }}%</span></td>
+        <td>{{ r.matched_skill_count }}</td>
+        <td>{{ r.missing_skill_count }}</td>
+        <td><a href="{{ url_for('match_detail', match_id=r.match_id) }}">Inspect</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No saved runs yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>SQL Queries Powering This Dashboard (<code>sql/analytics.sql</code>)</h2>
+  {% for name, sql in sql_queries.items() %}
+  <details class="sql-box">
+    <summary>{{ name }}</summary>
+    <pre><code>{{ sql }}</code></pre>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

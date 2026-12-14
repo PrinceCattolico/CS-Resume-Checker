@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Match #{{ detail.match_id }} - {{ detail.job_title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">&larr; Back to Dashboard</a></p>
+
+<section class="card">
+  <h1>{{ detail.job_title }} <span class="muted">@ {{ detail.company }}</span></h1>
+  <p class="muted">{{ detail.location }} &bull; Resume: {{ detail.resume_label }} ({{ detail.version_tag }}) &bull; Fit Rank #{{ detail.fit_rank }}</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Overall ATS Score</span>
+      <strong class="kpi-value">{{ detail.overall_score }}%</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Skill Coverage</span>
+      <strong class="kpi-value">{{ detail.skill_score }}%</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Keyword Similarity</span>
+      <strong class="kpi-value">{{ detail.keyword_score }}%</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">ATS Structure</span>
+      <strong class="kpi-value">{{ detail.structure_score }}%</strong>
+    </div>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Matched Skills ({{ detail.matched_skills|length }})</h2>
+    <div class="chip-wrap">
+      {% for s in detail.matched_skills %}
+      <span class="chip chip-ok">{{ s.skill }}</span>
+      {% else %}
+      <p class="muted">None detected.</p>
+      {% endfor %}
+    </div>
+
+    <h3 style="margin-top: 1.25rem;">Bonus Resume Skills ({{ detail.bonus_skills|length }})</h3>
+    <div class="chip-wrap">
+      {% for s in detail.bonus_skills %}
+      <span class="chip chip-neutral">{{ s.skill }}</span>
+      {% else %}
+      <p class="muted">None.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Missing Skills ({{ detail.missing_skills|length }})</h2>
+    <div class="chip-wrap">
+      {% for s in detail.missing_skills %}
+      <span class="chip chip-miss">{{ s.skill }}</span>
+      {% else %}
+      <p class="muted">No tracked skills missing!</p>
+      {% endfor %}
+    </div>
+
+    <h3 style="margin-top: 1.25rem;">Actionable Recommendations</h3>
+    <ul class="tips-list">
+      {% for tip in detail.recommendations %}
+      <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
