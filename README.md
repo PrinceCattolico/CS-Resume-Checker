@@ -23,8 +23,8 @@ A privacy-first **Python + SQL** tool that scores your resume against job descri
 ### 1. Clone the repository & set up a virtual environment
 
 ```bash
-git clone https://github.com/PrinceCattolico/ats-resume-matcher.git
-cd ats-resume-matcher
+git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git
+cd CS-Resume-Checker
 
 python -m venv .venv
 # Windows (PowerShell):
@@ -82,7 +82,7 @@ python -m ats_matcher web
 ## Project Structure
 
 ```text
-ats-resume-matcher/
+CS-Resume-Checker/
 ├── ats_matcher/
 │   ├── cli.py          # Command-line interface
 │   ├── config.py       # Safe .env configuration loader
