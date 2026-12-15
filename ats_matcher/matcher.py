@@ -101,7 +101,7 @@ class MatchResult:
 
 
 def read_document_text(path: str | Path) -> str:
-    """Read plain text, markdown, PDF, or DOCX resume/JD files safely."""
+    """Read plain text, markdown, PDF, or DOCX resume/JD files."""
     file_path = Path(path)
     if not file_path.exists():
         raise FileNotFoundError(f"File not found: {file_path}")

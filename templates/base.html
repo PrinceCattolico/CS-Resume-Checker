@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}ATS Resume Matcher &amp; Skill-Gap Warehouse{% endblock %}</title>
+  <meta name="color-scheme" content="light" />
+  <title>{% block title %}CS-Resume-Checker{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="{{ url_for('index') }}">ATS Skill-Gap Warehouse</a>
+      <a class="brand" href="{{ url_for('index') }}">01 / CS-RESUME-CHECKER</a>
       <nav class="nav-links">
         <a href="{{ url_for('index') }}">Dashboard</a>
         <a href="{{ url_for('export_csv') }}">Export CSV</a>
@@ -21,7 +25,8 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="footer container">
-    <p>100% Local Python + SQLite &bull; Zero API Keys Required</p>
+    <span>CS-Resume-Checker &middot; Python + SQLite</span>
+    <span>github.com/PrinceCattolico/CS-Resume-Checker</span>
   </footer>
 </body>
 </html>

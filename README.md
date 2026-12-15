@@ -1,32 +1,23 @@
-# ATS Resume Matcher & Skill-Gap Warehouse
+# CS-Resume-Checker
 
 [![Tests](https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
+![License: MIT](https://img.shields.io/badge/License-MIT-111111)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/CS-Resume-Checker)
 
-A privacy-first **Python + SQL** tool that scores your resume against job descriptions, detects missing technical skills, and builds a local **SQL skill-gap warehouse** so you can see which skills are costing you the most matches across all target roles.
+A Python and SQLite tool that scores resumes against job descriptions and tracks recurring skill gaps across target roles.
 
-> **100% Keyless & Public-Safe:** Runs completely locally with SQLite—no external API keys or paid services required.
+![CS-Resume-Checker Dashboard](docs/dashboard.png)
 
----
+## What It Does
 
-## Features
-
-- **Weighted ATS Match Scoring (0–100):** Combines normalized Skill Coverage, Keyword Cosine Similarity, and ATS Structure checks (standard sections, quantified metrics, action verbs, optimal length).
-- **Normalized SQL Warehouse (`sql/schema.sql`):** Tracks resumes, versions, job postings, canonical skills, and per-run matched/missing/bonus skills.
-- **SQL Analytics (`sql/analytics.sql`):** Includes CTEs and window functions (`DENSE_RANK()`, `ROW_NUMBER()`, `LAG()`) for:
-  - Top missing skills across all target roles
-  - Skill demand vs. coverage by category
-  - Resume score improvements across versions
-- **CLI + Flask Web Dashboard:** Use it from your terminal or launch a clean local web dashboard with interactive forms, CSV export, and JSON API endpoints.
-
----
+- **Weighted ATS scoring (0–100):** Combines canonical skill coverage, TF/cosine keyword overlap, and resume structure checks (sections, metrics, action verbs, length).
+- **Normalized SQLite schema (`sql/schema.sql`):** Stores resumes, versions, job postings, extracted skills, and per-run match details.
+- **SQL analytics (`sql/analytics.sql`):** Uses CTEs and window functions (`DENSE_RANK()`, `ROW_NUMBER()`, `LAG()`) to rank missing skills across all saved postings, measure demand vs. coverage by category, and track score changes across resume versions.
+- **CLI and Flask UI:** Run comparisons from the terminal or use the local web dashboard with CSV and JSON exports.
 
 ## Quick Start
-
-### 1. Clone the repository & set up a virtual environment
 
 ```bash
 git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git
@@ -41,23 +32,23 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Initialize & seed demo data
+Initialize the database and load the sample dataset:
 
 ```bash
 python -m ats_matcher init
 python -m ats_matcher seed
 ```
 
-### 3. Run CLI reports or score your own resume
+### CLI Usage
 
 ```bash
-# View top missing skills across all saved target roles
+# Top missing skills across all saved roles
 python -m ats_matcher gaps
 
-# View ranked ATS match history
+# Ranked match history
 python -m ats_matcher history
 
-# Score a resume file (.txt, .md, or optional .pdf/.docx) against a job description
+# Match a resume (.txt, .md, or optional .pdf/.docx) against a job description
 python -m ats_matcher match \
   --resume path/to/resume.txt \
   --jd path/to/job.txt \
@@ -69,21 +60,16 @@ python -m ats_matcher match \
 python -m ats_matcher export --out exports/ats_matches.csv
 ```
 
-### 4. Launch the Flask Web Dashboard
+### Web Dashboard
 
 ```bash
 python -m ats_matcher web
-# Open http://127.0.0.1:5001 in your browser
+# http://127.0.0.1:5001
 ```
 
----
+## Configuration
 
-## Configuration & Secret Safety
-
-- Copy `.env.example` to `.env` if you want to customize `ATS_DB_PATH` or `FLASK_PORT`.
-- `.env` and `data/*.db` are strictly excluded in `.gitignore` so personal resumes and local settings are never committed.
-
----
+Copy `.env.example` to `.env` if you want to override `ATS_DB_PATH` or `FLASK_PORT`.
 
 ## Project Structure
 
@@ -91,24 +77,21 @@ python -m ats_matcher web
 CS-Resume-Checker/
 ├── ats_matcher/
 │   ├── cli.py          # Command-line interface
-│   ├── config.py       # Safe .env configuration loader
-│   ├── db.py           # SQLite warehouse & SQL analytics runner
-│   ├── matcher.py      # Skill taxonomy, cosine similarity & ATS scoring
-│   └── web.py          # Flask web dashboard & JSON API
+│   ├── config.py       # Environment configuration loader
+│   ├── db.py           # SQLite storage and query runner
+│   ├── matcher.py      # Skill taxonomy, cosine similarity, ATS scoring
+│   └── web.py          # Flask dashboard and JSON API
 ├── sql/
-│   ├── schema.sql      # Normalized relational DDL + v_match_summary view
-│   ├── seed.sql        # Public demo resume & job postings
-│   └── analytics.sql   # Reusable CTE & window-function analytics queries
-├── templates/          # Jinja2 HTML templates
-├── static/             # Dark-mode responsive CSS
-├── tests/              # Unit tests (`python -m unittest`)
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── LICENSE
+│   ├── schema.sql      # Relational DDL and v_match_summary view
+│   ├── seed.sql        # Sample resume and job postings
+│   └── analytics.sql   # CTE and window-function queries
+├── templates/          # Jinja2 templates
+├── static/             # Stylesheet
+├── docs/               # Dashboard screenshot
+└── tests/              # Unit tests
 ```
 
-## Running Tests
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v

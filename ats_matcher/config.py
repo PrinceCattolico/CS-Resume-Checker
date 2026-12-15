@@ -1,4 +1,4 @@
-"""Safe environment configuration loader (never hardcodes secrets)."""
+"""Environment configuration loader for CS-Resume-Checker."""
 
 from __future__ import annotations
 
