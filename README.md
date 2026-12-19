@@ -1,14 +1,14 @@
-# CS-Resume-Checker
+# cs-resume-Checker
 
-[![Tests](https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/CS-Resume-Checker/actions/workflows/tests.yml)
+[![Tests](https://github.com/PrinceCattolico/cs-resume-Checker/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/cs-resume-Checker/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-111111)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/CS-Resume-Checker)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/cs-resume-Checker)
 
 A Python and SQLite tool that scores resumes against job descriptions and tracks recurring skill gaps across target roles.
 
-![CS-Resume-Checker Dashboard](docs/dashboard.png)
+![cs-resume-Checker Dashboard](docs/dashboard.png)
 
 ## What It Does
 
@@ -20,8 +20,8 @@ A Python and SQLite tool that scores resumes against job descriptions and tracks
 ## Quick Start
 
 ```bash
-git clone https://github.com/PrinceCattolico/CS-Resume-Checker.git
-cd CS-Resume-Checker
+git clone https://github.com/PrinceCattolico/cs-resume-Checker.git
+cd cs-resume-Checker
 
 python -m venv .venv
 # Windows (PowerShell):
@@ -74,7 +74,7 @@ Copy `.env.example` to `.env` if you want to override `ATS_DB_PATH` or `FLASK_PO
 ## Project Structure
 
 ```text
-CS-Resume-Checker/
+cs-resume-Checker/
 ├── ats_matcher/
 │   ├── cli.py          # Command-line interface
 │   ├── config.py       # Environment configuration loader

@@ -1,4 +1,4 @@
-"""Environment configuration loader for CS-Resume-Checker."""
+"""Environment configuration loader for cs-resume-Checker."""
 
 from __future__ import annotations
 

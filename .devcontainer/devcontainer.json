@@ -1,11 +1,11 @@
 {
-  "name": "CS-Resume-Checker (Python + SQL)",
+  "name": "cs-resume-Checker (Python + SQL)",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "postCreateCommand": "pip install -r requirements.txt && python -m ats_matcher seed",
   "forwardPorts": [5001],
   "portsAttributes": {
     "5001": {
-      "label": "CS-Resume-Checker Dashboard",
+      "label": "cs-resume-Checker Dashboard",
       "onAutoForward": "openBrowser"
     }
   },
